@@ -1,0 +1,68 @@
+<div id="shop">
+  <div class="shade" data-action="menu"></div>
+  <aside aria-label="대화 메뉴">
+    <div class="brand">
+      <a href="#" data-action="new" aria-label="고른 홈">
+        <svg viewBox="0 0 36 36" width="35" height="35" aria-hidden="true">
+          <path d="M11 12V9a7 7 0 0 1 14 0v3" fill="none" stroke="currentColor" stroke-width="3.2"/>
+          <path d="M5 12q.4-3 4-3h18q3.6 0 4 3l2 16q.5 6-5 6H8q-5.5 0-5-6z" fill="currentColor"/>
+          <path d="M12.5 20a5.5 5.5 0 0 0 11 0" stroke="white" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+        </svg>고른
+      </a>
+      <button data-action="menu" title="사이드바 접기" data-icon="panel"></button>
+    </div>
+    <button class="new" data-action="new" data-icon="plus">새 대화</button>
+    <button data-action="catalog" data-icon="grid">상품 둘러보기</button>
+    <button data-action="saved" data-icon="heart">찜한 상품<span id="count"></span></button>
+    <div class="rule"></div>
+    <div class="recent-heading">최근 대화</div>
+    <nav aria-label="최근 대화"></nav>
+    <div class="foot">
+      <button data-action="guide" data-icon="help">이용 가이드</button>
+      <button data-action="theme" role="switch" aria-checked="false" data-icon="moon">다크 모드<span class="switch"></span></button>
+    </div>
+  </aside>
+  <main>
+    <header>
+      <button id="open" data-action="menu" title="사이드바 열기" data-icon="panel"></button>
+      <div class="modes">
+        <button data-action="modes" aria-expanded="false" aria-controls="mode-list" data-icon="spark">
+          <span id="mode"></span><span data-icon="down"></span>
+        </button>
+        <div id="mode-list" hidden></div>
+      </div>
+      <button data-action="new" class="quick-new" title="새 대화" data-icon="edit"></button>
+    </header>
+    <div class="stage">
+      <section id="welcome">
+        <img class="mascot" src="app/static/mascot.png" alt="">
+        <h1>어떤 상품을 찾으세요?</h1>
+        <p>원하는 조건을 알려주시면 딱 맞는 상품을 찾아드릴게요.</p>
+      </section>
+      <section id="thread" role="log" aria-label="상품 검색 대화" hidden></section>
+      <form>
+        <textarea rows="1" maxlength="600" aria-label="상품 질문" placeholder="상품명이나 원하는 조건을 입력해 주세요"></textarea>
+        <div class="controls">
+          <button type="button" data-action="budget" data-icon="wallet" aria-haspopup="dialog">가격 설정</button>
+          <button type="button" data-action="reset-price" title="가격 조건 해제" data-icon="close" hidden></button>
+          <button type="submit" title="질문 보내기" data-icon="up"></button>
+        </div>
+      </form>
+      <section id="examples">
+        <div class="intro">
+          <h2>이런 질문은 어때요?</h2>
+          <button data-action="refresh" data-icon="refresh">다른 질문</button>
+        </div>
+        <div class="suggestions"></div>
+      </section>
+    </div>
+    <footer>고른은 상품 상세 설명을 바탕으로 답변해요. 정확한 정보는 상품 상세에서 확인해 주세요.</footer>
+  </main>
+  <dialog aria-labelledby="dialog-title">
+    <div class="dialog-title">
+      <h2 id="dialog-title"></h2>
+      <button data-action="close" title="닫기" data-icon="close"></button>
+    </div>
+    <div id="dialog-body"></div>
+  </dialog>
+</div>

@@ -1,0 +1,232 @@
+/* 대화 화면의 공통 색상과 글자 */
+:host {display:block; width:100%}
+* {box-sizing:border-box}
+[hidden] {display:none !important}
+#shop {
+  --paper:#fff; --rail:#f6f8f8; --ink:#172521; --sub:#687570; --muted:#788480;
+  --line:#e4e9e7; --hover:#ebf1ef; --mint:#e3f7ee; --green:#00885f; --button:#03976c;
+  --panel:clamp(240px,19.2vw,284px);
+  --blue:#eff6ff; --peach:#fff5e9; --pink:#fff0f2; --violet:#f4f1ff;
+  color-scheme:light;
+  background:var(--paper); color:var(--ink);
+  display:flex; width:100%; height:100dvh; overflow:hidden;
+  font: 15px/1.55 "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  letter-spacing:-.025em; word-break:keep-all; overflow-wrap:anywhere;
+  -webkit-font-smoothing:antialiased;
+}
+#shop.dark {
+  --paper:#17211e;--rail:#121a18;--ink:#effaf6;--sub:#b4c4be;--muted:#a2b2ab;--line:#34443c;
+  --hover:#263833;--mint:#1a4237;--green:#58e8b5;--button:#02845f;
+  --blue:#203344;--peach:#3d3127;--pink:#412c32;--violet:#332f49;
+  color-scheme:dark;
+}
+button,input,select,textarea {font:inherit;color:inherit;letter-spacing:inherit}
+button,a {cursor:pointer; -webkit-tap-highlight-color:transparent}
+button {
+  border:0; padding:0; background:transparent; display:inline-flex; gap:10px; align-items:center;
+  justify-content:center; font-weight:500; border-radius:10px; transition:background .16s,color .16s,transform .16s;
+}
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
+  outline:2px solid var(--green); outline-offset:2px
+}
+button:hover {background:var(--hover)}
+button:active {transform:scale(.98)}
+button:disabled {cursor:default}
+button[title] {height:36px;width:36px;color:var(--sub)}
+button[title]:hover {color:var(--ink)}
+svg {flex-shrink:0;display:block}
+h1,h2,h3,p {margin:0;padding:0;color:inherit}
+h2,h3 {font-weight:680;letter-spacing:-.04em}
+small {color:var(--sub);font-size:13px}
+
+/* 사이드바 */
+aside {
+  width:var(--panel);flex:none;display:flex;flex-direction:column;gap:4px;
+  background:var(--rail);border-right:1px solid var(--line);padding:0 18px 18px;
+}
+.brand {height:84px;display:flex;align-items:center;justify-content:space-between;padding:0 2px 0 6px}
+.brand a {display:inline-flex;gap:8px;text-decoration:none;align-items:center;font-size:26px;font-weight:850;color:var(--ink);letter-spacing:-.07em}
+.brand svg {color:var(--button)}
+.brand button svg {color:var(--sub)}
+aside>button,.foot button,nav button {min-height:45px;padding:0 13px;width:100%;justify-content:flex-start;gap:13px}
+aside>button,.foot button {color:var(--ink);font-size:15px}
+aside>button svg,.foot svg {color:var(--sub)}
+.new,.solid {background:var(--button);color:white;font-weight:650}
+.new {height:47px;justify-content:center;margin:4px 0 16px;border-radius:13px;gap:7px}
+.new svg {color:white;stroke-width:2.1}
+.new:hover,.solid:hover,button[type=submit]:not(:disabled):hover {background:#007e58}
+#count:not(:empty) {margin-left:auto;font-size:12px;font-weight:650;color:var(--green)}
+.rule,.foot {border-top:1px solid var(--line);margin:16px 4px 0}
+.recent-heading {font-weight:600;color:var(--sub);font-size:13px;margin:19px 13px 8px}
+nav {flex:1;min-height:0;overflow:auto;scrollbar-width:thin}
+.empty {font-size:14px;color:var(--muted);padding:6px 13px}
+.history {display:flex;border-radius:10px;align-items:center;margin-bottom:3px}
+.history:hover,.active {background:var(--hover)}
+.history>button:first-child {min-width:0;font-size:14px;gap:9px;padding-right:0}
+.history svg {width:17px}
+.history span {overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.history button[title] {opacity:0;flex:none;width:31px;padding:0;justify-content:center}
+.history:is(:hover,:focus-within) button[title] {opacity:1}
+.foot {padding-top:12px}
+.switch {margin-left:auto;width:34px;height:20px;border-radius:20px;background:#cbd3d1;display:flex;align-items:center;padding:3px}
+.switch:before {content:"";background:white;height:14px;width:14px;border-radius:50%;box-shadow:0 1px 2px #0002;transition:transform .2s}
+.dark .switch {background:var(--button)}
+.dark .switch:before {transform:translateX(14px)}
+#open,.folded aside,.shade {display:none}
+.folded #open {display:flex}
+
+/* 검색 방식과 시작 화면 */
+main {flex:1;min-width:0;display:flex;flex-direction:column;overflow:auto;scrollbar-width:thin}
+header {height:78px;display:flex;align-items:center;gap:10px;padding:0 30px;flex:none}
+.modes {position:relative;z-index:2}
+[data-action=modes] {padding:9px 11px;gap:8px; font-size:16px;font-weight:650}
+[data-action=modes]>svg {color:var(--button);fill:var(--button);stroke-width:1}
+[data-icon=down] svg {width:16px;stroke-width:2.1;color:var(--sub)}
+#mode-list {position:absolute;top:calc(100% + 4px);left:0;width:min(310px,85vw);border:1px solid var(--line);padding:6px;background:var(--paper);border-radius:16px;box-shadow:0 10px 36px #142e2620}
+#mode-list button {width:100%;text-align:left;justify-content:space-between;padding:10px 12px;font-weight:650}
+#mode-list small {display:block;font-weight:400;margin-top:3px}
+#mode-list svg {color:var(--green)}
+.quick-new {margin-left:auto}
+.stage {width:min(780px,calc(100% - 96px));margin:auto;display:flex;flex-direction:column;padding:15px 0 50px}
+#welcome {text-align:center}
+.mascot {width:162px;height:118px;display:block;margin:0 auto 23px;object-fit:contain}
+h1 {font-size:clamp(32px,3vw,42px);font-weight:760;letter-spacing:-.065em;line-height:1.32}
+#welcome p {margin:12px 0 34px;color:var(--sub);font-size:17px;letter-spacing:-.03em}
+form {
+  background:var(--paper);border:1.5px solid #cbd8d3;border-radius:24px;
+  padding:20px 18px 15px 22px;box-shadow:0 6px 24px rgba(31,83,68,.08),0 2px 5px #18402e07;
+  transition:border-color .2s,box-shadow .2s;
+}
+form:focus-within {border-color:var(--button);box-shadow:0 0 0 3px #11ac8010,0 9px 32px #116a5010}
+textarea {display:block;width:100%;font-size:17px;line-height:26px;resize:none;min-height:46px;max-height:128px;outline:0;background:transparent;border:0;padding:0 2px;margin:0 0 8px}
+textarea::placeholder {color:#929d9b}
+.controls {display:flex;align-items:center}
+[data-action=budget] {border:1px solid var(--line);border-radius:18px;font-size:13px;padding:6px 12px;gap:6px;color:var(--sub)}
+[data-action=budget] svg {width:17px;height:17px}
+[data-action=budget]:hover,[data-action=budget]:has(+button:not([hidden])) {background:var(--mint);color:var(--green)}
+button[type=submit] {margin-left:auto;background:var(--button);border-radius:50%;width:42px;height:42px;color:white}
+button[type=submit]:hover {color:white}
+button[type=submit] svg {width:24px;height:24px;stroke-width:2.2}
+#examples {margin-top:36px}
+.intro {display:flex;align-items:center;justify-content:space-between;margin-bottom:13px}
+h2 {font-size:17px}
+[data-action=refresh] {font-size:13px;color:var(--sub);gap:5px;padding:4px 6px}
+[data-action=refresh] svg {width:15px;height:15px}
+.suggestions {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.suggestions button {
+  position:relative;display:flex;align-items:flex-start;justify-content:flex-start;
+  flex-direction:column;border-radius:17px;padding:15px 15px 17px 17px;gap:12px;
+  text-align:left;white-space:pre-line;line-height:1.55;font-weight:560;font-size:15px;letter-spacing:-.035em;
+}
+.suggestions button:hover {transform:translateY(-4px);box-shadow:0 6px 13px #1722230c}
+.suggestions button>svg {position:absolute;top:16px;right:14px;color:var(--sub);width:17px;height:17px}
+.suggestions button:nth-child(1) {background:var(--blue)}
+.suggestions button:nth-child(2) {background:var(--peach)}
+.suggestions button:nth-child(3) {background:var(--pink)}
+.suggestions button:nth-child(4) {background:var(--violet)}
+.item {display:block;width:52px;aspect-ratio:1;background:url("app/static/topics.png") no-repeat;background-size:200% 200%;margin-left:-3px}
+.item-1 {background-position:100% 0}
+.item-2 {background-position:0 100%}
+.item-3 {background-position:100% 100%}
+footer {font-size:12px;text-align:center;color:var(--muted);padding:14px 20px 21px}
+
+/* 대화와 상품 */
+.stage.conversation {flex:1;min-height:0;margin:0 auto;padding:0}
+#thread {flex:1;overflow:auto;scrollbar-width:thin;padding:15px 5px 24px}
+.conversation form {padding-top:14px;padding-bottom:11px}
+.conversation textarea {min-height:28px}
+.user {margin:30px 0 22px auto;padding:13px 20px;background:var(--mint);border-radius:22px 22px 4px 22px;max-width:85%;width:fit-content;white-space:pre-wrap}
+.user:first-child {margin-top:0}
+.assistant,.line,.dialog-title,.filters,.prices {display:flex;align-items:center;gap:9px}
+.assistant img {width:40px}
+.assistant {font-size:17px;margin-bottom:10px}
+.assistant small {font-weight:400}
+.answer,.error,.loading {font-size:16px;line-height:1.8;white-space:pre-wrap}
+.answer,.user {overflow-wrap:anywhere}
+.error {color:#d45e42}
+.error button {display:block;color:var(--green);padding:6px 10px}
+.loading span {display:inline-block;width:7px;height:7px;margin-left:7px;background:var(--button);border-radius:50%;animation:pulse 1s infinite alternate}
+@keyframes pulse {to {opacity:.3; transform:translateY(-4px)}}
+h3 {font-size:15px;margin:22px 0 10px}
+.product-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+article {border:1px solid var(--line);border-radius:16px;padding:12px 15px}
+article:has(.citation) {border-color:var(--button)}
+article:hover {box-shadow:0 3px 14px #1b342511}
+.line,.dialog-title {justify-content:space-between}
+.line button[title] {width:31px;height:31px}
+button[title="찜 해제"] svg {color:#f16b83;fill:currentColor}
+.product {display:flex;align-items:flex-start;flex-direction:column;gap:5px;width:100%;text-align:left;padding:6px 0}
+.product:hover {background:none;color:var(--green)}
+.citation {border-radius:20px;font-weight:600;color:var(--green);background:var(--mint);padding:3px 8px;font-size:12px;margin-top:6px}
+dialog {box-sizing:border-box;width:min(790px,94vw);max-height:85dvh;border:none;border-radius:22px;padding:0 25px 25px;color:var(--ink);background:var(--paper)}
+dialog::backdrop {background:rgba(12,28,23,.32);backdrop-filter:blur(3px)}
+.dialog-title {padding:20px 0 14px;position:sticky;top:0;background:var(--paper)}
+.dialog-title h2 {font-size:21px}
+dialog p {margin:12px 0;white-space:pre-line;line-height:1.75}
+dialog:not(:has(.product-grid)) {width:min(510px,94vw)}
+.filters {margin:12px 0 18px}
+.filters input,.filters select,.prices button {padding:10px 12px;background:var(--rail);border:1px solid var(--line);border-radius:10px}
+.filters input {flex:1;min-width:0}
+.solid {padding:11px 18px}
+.prices {display:grid;grid-template-columns:repeat(2,1fr);margin:16px 0}
+.prices button:hover {color:var(--green);background:var(--mint)}
+
+/* 작은 창에서도 입력과 검색 결과를 함께 볼 수 있게 한다. */
+@media (max-width:1040px){
+  #shop {--panel:220px}
+  .stage {width:calc(100% - 56px)}
+  .suggestions {gap:9px}
+  .suggestions button {padding:12px;font-size:14px;white-space:normal}
+}
+@media (max-width:760px){
+  #shop {--panel:min(280px,85vw)}
+  aside {display:none;position:absolute;inset:0 auto 0 0;z-index:5}
+  .open aside,#open {display:flex}
+  .open .shade {display:block;position:absolute;inset:0;background:#12282355;z-index:4}
+  #open svg {display:none}
+  #open:before {content:"";width:19px;height:12px;background:linear-gradient(currentColor 2px, transparent 2px 5px,currentColor 5px 7px,transparent 7px 10px,currentColor 10px)}
+  header {height:60px;padding:0 15px;gap:0;justify-content:space-between}
+  .quick-new {margin:0}
+  [data-action=modes] {font-size:15px}
+  #mode-list {left:50%;transform:translateX(-50%)}
+  .stage {width:calc(100% - 36px);padding:8px 0 16px}
+  .mascot {width:124px;height:90px;margin-bottom:16px}
+  h1 {font-size:29px}
+  #welcome p {font-size:14px;margin:9px 0 24px}
+  form {padding:15px 12px 12px 15px;border-radius:20px}
+  textarea {font-size:16px;min-height:40px}
+  #examples {margin-top:24px}
+  h2 {font-size:16px}
+  .suggestions {grid-template-columns:repeat(2,1fr);gap:10px}
+  .suggestions button {white-space:pre-line;gap:6px;padding:10px 12px 12px;font-size:14px}
+  .item {width:42px}
+  footer {padding:10px 20px 13px;font-size:11px}
+  .product-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .history button[title] {opacity:1}
+  .line small {font-size:11px}
+  article {padding:9px 11px}
+  dialog {padding:0 15px 18px}
+}
+@media(max-width:520px){
+  .filters:has(select) {flex-direction:column;align-items:stretch}
+  .filters input,.filters select {font-size:16px}
+  .suggestions button {white-space:normal}
+  .suggestions button>svg {top:10px;right:9px}
+  #thread .product-grid {grid-template-columns:1fr}
+  #thread .product {display:block}
+  .product strong {display:block}
+  .citation {margin-left:6px}
+  #welcome p {font-size:13px}
+  .suggestions button {font-size:13px}
+}
+@media(max-height:790px){
+  header {height:60px}
+  .mascot {height:95px;width:132px;margin-bottom:15px}
+  #welcome p {margin:9px 0 25px}
+  .stage {padding:10px 0 18px}
+  #examples {margin-top:24px}
+  .suggestions button {gap:6px}
+}
+@media(prefers-reduced-motion:reduce){
+  * {animation:none !important;transition:none !important}
+}
