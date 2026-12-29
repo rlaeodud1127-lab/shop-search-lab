@@ -25,10 +25,12 @@ def ask(prompt: str, system: str | None = None) -> str:
         prompt = f"{system}\n\n{prompt}"
     if os.environ.get("FAKE_LLM") == "1":
         return fake_answer(prompt)
-    if os.environ.get("LLM_CLI") == "codex":
-        cmd = ["codex", "exec", prompt]
+    if os.environ.get("LLM_CLI", "claude" if shutil.which("claude") else "codex") == "codex":
+        cmd = ["codex", "exec", "--ephemeral", "--sandbox", "read-only",
+               "-m", os.getenv("SHOP_CODEX_MODEL", "gpt-6-luna"), "-"]
     else:
-        cmd = ["claude", "-p", prompt]
+        cmd = ["claude", "-p"]
     cmd[0] = shutil.which(cmd[0]) or cmd[0]  # Windows의 claude.cmd 도 찾는다
-    result = subprocess.run(cmd, capture_output=True, text=True, timeout=180, check=True)
+    result = subprocess.run(cmd, input=prompt, capture_output=True, encoding="utf-8",
+                            errors="replace", timeout=180, check=True)
     return result.stdout.strip()
